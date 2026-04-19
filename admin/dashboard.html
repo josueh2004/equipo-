@@ -1,62 +1,181 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mis Proyectos</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <style>
-        .sidebar { background: linear-gradient(180deg, #1c1c2e 0%, #2d2d44 100%); min-height: 100vh; }
-        .sidebar .nav-link { color: rgba(255,255,255,0.7); padding: 12px 20px; margin: 5px 0; border-radius: 10px; transition: all 0.3s; }
-        .sidebar .nav-link:hover { color: white; background: rgba(255,255,255,0.1); }
-        .btn-agregar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 50px; }
-        .proyecto-card { transition: transform 0.2s; border-radius: 15px; }
-        .proyecto-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis Proyectos · Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--ink:#1c1c2e;--ink-mid:#4a4a6a;--ink-soft:#9090aa;--surface:#f4f1ec;--white:#ffffff;--acento:#1a56db;--acento-d:#e8edf8;--borde:#ddd8cf;--sidebar:#12121f}
+    body{font-family:'Outfit',sans-serif;background:var(--surface);color:var(--ink);min-height:100vh;display:flex}
+    .sidebar{background:var(--sidebar);width:230px;flex-shrink:0;min-height:100vh;display:flex;flex-direction:column}
+    .sidebar-head{padding:1.75rem 1.5rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.07)}
+    .sidebar-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--acento),#6b3fa0);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:19px;color:white;margin-bottom:.7rem}
+    .sidebar-name{font-size:14px;font-weight:600;color:white;margin-bottom:2px}
+    .sidebar-email{font-size:11px;color:rgba(255,255,255,.35);word-break:break-all}
+    .sidebar-nav{padding:.75rem 0;flex:1}
+    .s-btn{display:flex;align-items:center;gap:9px;padding:10px 1.5rem;font-size:13px;font-weight:500;color:rgba(255,255,255,.55);background:transparent;border:none;width:100%;text-align:left;cursor:pointer;transition:color .2s,background .2s;font-family:'Outfit',sans-serif}
+    .s-btn:hover{color:white;background:rgba(255,255,255,.07)}
+    .s-btn i{font-size:15px}
+    .s-btn-danger{color:rgba(220,80,80,.7)!important}
+    .s-btn-danger:hover{color:#f08080!important;background:rgba(220,80,80,.08)!important}
+    .admin-main{flex:1;min-width:0;display:flex;flex-direction:column}
+    .topbar{background:var(--white);border-bottom:1px solid var(--borde);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+    .topbar-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--ink)}
+    .btn-nuevo{display:flex;align-items:center;gap:7px;background:var(--acento);color:white;border:none;padding:9px 20px;border-radius:999px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .2s}
+    .btn-nuevo:hover{opacity:.88}
+    .content-area{padding:2rem;flex:1}
+    .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem}
+    .proj-card{background:var(--white);border:1px solid var(--borde);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+    .proj-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(26,86,219,.1)}
+    .proj-card-head{padding:1.2rem 1.2rem .75rem;display:flex;align-items:flex-start;gap:12px}
+    .proj-card-icon{width:40px;height:40px;border-radius:10px;background:var(--acento-d);color:var(--acento);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+    .proj-card-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:3px}
+    .proj-card-desc{font-size:12px;color:var(--ink-soft);line-height:1.5}
+    .proj-card-foot{margin-top:auto;padding:.7rem 1.2rem 1rem;border-top:1px solid var(--borde);display:flex;gap:8px;align-items:center}
+    .btn-edit{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:6px 13px;border-radius:999px;border:1.5px solid var(--borde);background:transparent;color:var(--ink-mid);cursor:pointer;transition:border-color .2s,color .2s;font-family:'Outfit',sans-serif}
+    .btn-edit:hover{border-color:var(--acento);color:var(--acento)}
+    .btn-del{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:6px 13px;border-radius:999px;border:1.5px solid #fce8f0;background:transparent;color:#c0335a;cursor:pointer;transition:background .2s;font-family:'Outfit',sans-serif}
+    .btn-del:hover{background:#fce8f0}
+    .empty-admin{text-align:center;padding:4rem 2rem;background:var(--white);border:1px solid var(--borde);border-radius:15px}
+    .empty-admin i{font-size:38px;color:var(--ink-soft);display:block;margin-bottom:1rem}
+    .empty-admin h5{font-size:17px;font-weight:600;margin-bottom:6px}
+    .empty-admin p{font-size:13px;color:var(--ink-soft)}
+    .modal-content{border:none;border-radius:20px;overflow:hidden}
+    .modal-header{background:var(--sidebar);border-bottom:none;padding:1.25rem 1.5rem}
+    .modal-header .modal-title{font-size:16px;font-weight:600;color:white;font-family:'Outfit',sans-serif}
+    .modal-body{padding:1.5rem}
+    .modal-footer{border-top:1px solid var(--borde);padding:1rem 1.5rem}
+    .form-label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mid);margin-bottom:5px}
+    .form-control{border:1px solid var(--borde);border-radius:10px;padding:10px 13px;font-size:14px;font-family:'Outfit',sans-serif;transition:border-color .2s}
+    .form-control:focus{border-color:var(--acento);box-shadow:0 0 0 3px rgba(26,86,219,.1);outline:none}
+    .btn-guardar{background:var(--acento);color:white;border:none;padding:10px 22px;border-radius:999px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .2s}
+    .btn-guardar:hover{opacity:.88}
+    .btn-cancelar{background:transparent;color:var(--ink-mid);border:1px solid var(--borde);padding:10px 18px;border-radius:999px;font-family:'Outfit',sans-serif;font-size:13px;cursor:pointer}
+  </style>
 </head>
 <body>
-    <div class="container-fluid">
-        <div class="row">
-            <nav class="col-md-3 col-lg-2 sidebar px-0">
-                <div class="p-3 text-center border-bottom border-secondary">
-                    <i class="bi bi-person-circle fs-1 text-white"></i>
-                    <h5 class="text-white mt-2" id="nombreUsuario">Cargando...</h5>
-                    <small class="text-white-50" id="emailUsuario"></small>
-                </div>
-                <ul class="nav flex-column mt-3">
-                    <li class="nav-item"><a class="nav-link" href="#" onclick="cargarProyectos()"><i class="bi bi-grid-3x3-gap-fill"></i> Mis Proyectos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarFormulario()"><i class="bi bi-plus-circle"></i> Nuevo Proyecto</a></li>
-                    <li class="nav-item mt-5"><a class="nav-link text-danger" href="#" onclick="cerrarSesion()"><i class="bi bi-box-arrow-right"></i> Cerrar Sesión</a></li>
-                </ul>
-            </nav>
-            <main class="col-md-9 col-lg-10 px-md-4">
-                <div class="d-flex justify-content-between align-items-center pt-3 pb-2 mb-3 border-bottom">
-                    <h2><i class="bi bi-code-square"></i> Mis Proyectos</h2>
-                    <button class="btn btn-primary btn-agregar" onclick="mostrarFormulario()"><i class="bi bi-plus-circle"></i> Agregar Proyecto</button>
-                </div>
-                <div id="proyectosContainer"><div class="text-center p-5"><div class="spinner-border text-primary"></div><p>Cargando tus proyectos...</p></div></div>
-            </main>
-        </div>
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <div class="sidebar-avatar" id="sideAvatar">?</div>
+      <p class="sidebar-name"  id="sideNombre">Cargando...</p>
+      <p class="sidebar-email" id="sideEmail"></p>
     </div>
-    <!-- Modal Proyecto -->
-    <div class="modal fade" id="proyectoModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header bg-primary text-white"><h5 class="modal-title" id="modalTitle">Nuevo Proyecto</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
-                <div class="modal-body">
-                    <form id="proyectoForm">
-                        <input type="hidden" id="proyectoId">
-                        <div class="mb-3"><label class="form-label">Título *</label><input type="text" class="form-control" id="titulo" required></div>
-                        <div class="mb-3"><label class="form-label">Descripción</label><textarea class="form-control" id="descripcion" rows="3" placeholder="Breve descripción"></textarea></div>
-                        <div class="mb-3"><label class="form-label">URL del proyecto</label><input type="url" class="form-control" id="url_proyecto" placeholder="https://..."><small class="text-muted">Enlace al proyecto</small></div>
-                    </form>
-                </div>
-                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button type="button" class="btn btn-primary" onclick="guardarProyecto()">Guardar</button></div>
-            </div>
-        </div>
+    <nav class="sidebar-nav">
+      <button class="s-btn" onclick="cargarProyectos()"><i class="bi bi-grid-3x3-gap-fill"></i> Mis proyectos</button>
+      <button class="s-btn" onclick="abrirModal()"><i class="bi bi-plus-circle"></i> Nuevo proyecto</button>
+      <button class="s-btn s-btn-danger" style="margin-top:2rem" onclick="cerrarSesion()"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</button>
+    </nav>
+  </aside>
+  <div class="admin-main">
+    <div class="topbar">
+      <span class="topbar-title">Mis Proyectos</span>
+      <button class="btn-nuevo" onclick="abrirModal()"><i class="bi bi-plus-lg"></i> Agregar proyecto</button>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../js/admin.js"></script>
+    <div class="content-area">
+      <div id="proyectosContainer"><div class="text-center py-5"><div class="spinner-border" style="color:var(--acento)"></div></div></div>
+    </div>
+  </div>
+  <!-- MODAL -->
+  <div class="modal fade" id="proyectoModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Nuevo Proyecto</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="proyectoId">
+          <div class="mb-3"><label class="form-label">Título *</label><input type="text" class="form-control" id="titulo" placeholder="Nombre del proyecto"></div>
+          <div class="mb-3"><label class="form-label">Descripción</label><textarea class="form-control" id="descripcion" rows="3" placeholder="¿De qué trata este proyecto?"></textarea></div>
+          <div class="mb-1"><label class="form-label">URL del proyecto</label><input type="url" class="form-control" id="url_proyecto" placeholder="https://..."><p style="font-size:11px;color:var(--ink-soft);margin-top:5px">Enlace público al proyecto (opcional)</p></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancelar" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn-guardar" onclick="guardarProyecto()"><i class="bi bi-check-lg"></i> Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ── Guard ────────────────────────────────────────────────────────────
+    const integrante=JSON.parse(localStorage.getItem('integrante'));
+    if(!integrante||!integrante.id){window.location.href='login.html';}
+
+    // ── Sidebar ──────────────────────────────────────────────────────────
+    document.getElementById('sideNombre').textContent=integrante.nombre||'Sin nombre';
+    document.getElementById('sideEmail').textContent=integrante.email||'';
+    document.getElementById('sideAvatar').textContent=(integrante.nombre||'?').charAt(0).toUpperCase();
+
+    function esc(s){if(!s)return'';return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+    const ICONOS=['bi-code-slash','bi-window-stack','bi-phone','bi-database','bi-globe','bi-cpu'];
+
+    // ── Cargar proyectos ─────────────────────────────────────────────────
+    async function cargarProyectos(){
+      const container=document.getElementById('proyectosContainer');
+      container.innerHTML='<div class="text-center py-5"><div class="spinner-border" style="color:var(--acento)"></div></div>';
+      try{
+        const res=await fetch('../api/proyectos.php');
+        const proyectos=await res.json();
+        if(!Array.isArray(proyectos)||!proyectos.length){
+          container.innerHTML='<div class="empty-admin"><i class="bi bi-inbox"></i><h5>No tienes proyectos aún</h5><p>Haz clic en "Agregar proyecto" para empezar.</p></div>';
+          return;
+        }
+        const grid=document.createElement('div');grid.className='proj-grid';
+        proyectos.forEach((p,i)=>{
+          const ico=ICONOS[i%ICONOS.length];
+          const card=document.createElement('div');card.className='proj-card';
+          card.innerHTML=`<div class="proj-card-head"><div class="proj-card-icon"><i class="bi ${ico}"></i></div><div><p class="proj-card-title">${esc(p.titulo)}</p><p class="proj-card-desc">${esc(p.descripcion||'Sin descripción')}</p></div></div>
+            <div class="proj-card-foot">
+              <button class="btn-edit" onclick='editarProyecto(${JSON.stringify(p)})'><i class="bi bi-pencil" style="font-size:11px"></i> Editar</button>
+              <button class="btn-del" onclick="eliminarProyecto(${p.id})"><i class="bi bi-trash" style="font-size:11px"></i> Eliminar</button>
+              ${p.url_proyecto?`<a href="${esc(p.url_proyecto)}" target="_blank" style="margin-left:auto;font-size:13px;color:var(--acento)"><i class="bi bi-arrow-up-right"></i></a>`:''}
+            </div>`;
+          grid.appendChild(card);
+        });
+        container.innerHTML='';container.appendChild(grid);
+      }catch(e){container.innerHTML=`<div class="alert alert-danger">Error: ${e.message}</div>`;}
+    }
+
+    function abrirModal(p=null){
+      document.getElementById('modalTitle').textContent=p?'Editar Proyecto':'Nuevo Proyecto';
+      document.getElementById('proyectoId').value=p?p.id:'';
+      document.getElementById('titulo').value=p?p.titulo:'';
+      document.getElementById('descripcion').value=p?(p.descripcion||''):'';
+      document.getElementById('url_proyecto').value=p?(p.url_proyecto||''):'';
+      new bootstrap.Modal(document.getElementById('proyectoModal')).show();
+    }
+    function editarProyecto(p){abrirModal(p);}
+
+    async function guardarProyecto(){
+      const id=document.getElementById('proyectoId').value;
+      const data={titulo:document.getElementById('titulo').value.trim(),descripcion:document.getElementById('descripcion').value.trim(),url_proyecto:document.getElementById('url_proyecto').value.trim()};
+      if(!data.titulo){alert('El título es obligatorio');return;}
+      if(id)data.id=parseInt(id);
+      const res=await fetch('../api/proyectos.php',{method:id?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      const result=await res.json();
+      if(result.success){bootstrap.Modal.getInstance(document.getElementById('proyectoModal')).hide();cargarProyectos();}
+      else{alert('Error al guardar el proyecto');}
+    }
+
+    async function eliminarProyecto(id){
+      if(!confirm('¿Eliminar este proyecto? Esta acción no se puede deshacer.'))return;
+      const res=await fetch('../api/proyectos.php?id='+id,{method:'DELETE'});
+      const result=await res.json();
+      if(result.success)cargarProyectos();
+    }
+
+    async function cerrarSesion(){
+      await fetch('../api/login.php',{method:'DELETE'});
+      localStorage.removeItem('integrante');
+      window.location.href='login.html';
+    }
+
+    cargarProyectos();
+  </script>
 </body>
 </html>

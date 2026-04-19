@@ -7,322 +7,77 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
   <style>
-    /* Estilos adicionales para el modal bonito */
-    .modal-content-modern {
-        border: none;
-        border-radius: 24px;
-        overflow: hidden;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    }
-    
-    .modal-header-modern {
-        background: rgba(255,255,255,0.1);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid rgba(255,255,255,0.2);
-        padding: 1.5rem;
-    }
-    
-    .modal-header-modern h5 {
-        font-size: 1.5rem;
-        font-weight: 600;
-        color: white;
-    }
-    
-    .modal-body-modern {
-        background: #f8f9fa;
-        padding: 1.5rem;
-        max-height: 70vh;
-        overflow-y: auto;
-    }
-    
-    /* Tarjetas de proyectos con diseño moderno */
-    .proyecto-card-modern {
-        background: white;
-        border-radius: 20px;
-        padding: 1.5rem;
-        margin-bottom: 1.5rem;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-        transition: all 0.3s ease;
-        border: 1px solid rgba(0,0,0,0.05);
-    }
-    
-    .proyecto-card-modern:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-    }
-    
-    .proyecto-icono {
-        width: 50px;
-        height: 50px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border-radius: 15px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 1rem;
-    }
-    
-    .proyecto-icono i {
-        font-size: 1.8rem;
-        color: white;
-    }
-    
-    .proyecto-titulo-modern {
-        font-size: 1.3rem;
-        font-weight: 700;
-        color: #1c1c2e;
-        margin-bottom: 0.5rem;
-    }
-    
-    .proyecto-descripcion-modern {
-        color: #6c757d;
-        line-height: 1.6;
-        margin-bottom: 1rem;
-    }
-    
-    .btn-proyecto {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border: none;
-        padding: 0.6rem 1.2rem;
-        border-radius: 50px;
-        font-weight: 500;
-        transition: all 0.3s ease;
-    }
-    
-    .btn-proyecto:hover {
-        transform: scale(1.05);
-        box-shadow: 0 5px 15px rgba(102,126,234,0.4);
-    }
-    
-    .fecha-proyecto {
-        font-size: 0.8rem;
-        color: #adb5bd;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        margin-top: 1rem;
-        padding-top: 0.8rem;
-        border-top: 1px solid #e9ecef;
-    }
-    
-    .badge-tecnologia {
-        background: #e9ecef;
-        color: #495057;
-        padding: 0.3rem 0.8rem;
-        border-radius: 50px;
-        font-size: 0.7rem;
-        font-weight: 500;
-        display: inline-block;
-        margin-right: 0.5rem;
-        margin-bottom: 0.5rem;
-    }
-    
-    /* Animación de entrada */
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-    
-    .proyecto-card-modern {
-        animation: fadeInUp 0.5s ease forwards;
-    }
+    :root { --fondo:#f4f1ec; --ink:#1c1c2e; --ink-suave:#9090aa; --acento:#1a56db; --dorado:#b07d2a; --borde:#ddd8cf; --card-bg:#ffffff; --radio-card:16px; --radio-badge:999px; }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Outfit',sans-serif;background-color:var(--fondo);color:var(--ink);min-height:100vh}
+    .site-header{background-color:var(--ink);text-align:center;padding:4rem 1.5rem 3.5rem;position:relative;overflow:hidden}
+    .site-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 15% 60%,rgba(26,86,219,.20) 0%,transparent 65%),radial-gradient(ellipse 45% 70% at 85% 35%,rgba(176,125,42,.15) 0%,transparent 65%);pointer-events:none}
+    .header-eyebrow{position:relative;display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--dorado);margin-bottom:.8rem;opacity:0;animation:entradaArriba .5s .1s ease forwards}
+    .header-title{position:relative;font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);color:#fff;line-height:1.1;opacity:0;animation:entradaArriba .5s .25s ease forwards}
+    .header-title em{font-style:italic;color:var(--dorado)}
+    .header-subtitle{position:relative;margin-top:.9rem;color:rgba(255,255,255,.5);font-size:.95rem;font-weight:300;max-width:480px;margin-inline:auto;opacity:0;animation:entradaArriba .5s .4s ease forwards}
+    .site-main{padding:3.5rem 0 5rem}
+    .team-card{background-color:var(--card-bg);border:1px solid var(--borde);border-radius:var(--radio-card);box-shadow:0 4px 20px rgba(0,0,0,.07);overflow:hidden;opacity:0;animation:entradaArriba .5s ease forwards;transition:transform .3s,box-shadow .3s,border-color .3s}
+    .col:nth-child(1) .team-card{animation-delay:.15s}
+    .col:nth-child(2) .team-card{animation-delay:.30s}
+    .col:nth-child(3) .team-card{animation-delay:.45s}
+    .team-card:hover{transform:translateY(-7px);box-shadow:0 16px 40px rgba(26,86,219,.15);border-color:var(--acento)}
+    .card-img-wrap{position:relative;height:240px;overflow:hidden;background-color:#e8edf8}
+    .card-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .4s}
+    .team-card:hover .card-img-wrap img{transform:scale(1.05)}
+    .role-badge{position:absolute;bottom:12px;left:12px;background-color:var(--ink);color:#fff;font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .85rem;border-radius:var(--radio-badge)}
+    .card-body-inner{padding:1.4rem 1.4rem .5rem;display:flex;flex-direction:column;gap:.35rem}
+    .card-career{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acento);margin:0}
+    .card-name{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--ink);line-height:1.2;margin:0}
+    .btn-portfolio{display:flex;align-items:center;justify-content:center;width:100%;padding:.6rem 1rem;border:1.5px solid var(--acento);border-radius:8px;background-color:transparent;color:var(--acento);font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.04em;text-decoration:none;transition:background-color .2s,color .2s}
+    .team-card:hover .btn-portfolio{background-color:var(--acento);color:#fff}
+    .site-footer{text-align:center;padding:2rem 1rem;font-size:.78rem;color:var(--ink-suave);border-top:1px solid var(--borde)}
+    .site-footer a{color:var(--ink-suave);text-decoration:none}
+    .site-footer a:hover{color:var(--acento)}
+    @keyframes entradaArriba{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:480px){.card-img-wrap{height:200px}}
+    @media(min-width:768px){.card-img-wrap{height:250px}}
+    @media(min-width:992px){.card-img-wrap{height:260px}.card-name{font-size:1.3rem}}
   </style>
 </head>
 <body>
-
   <header class="site-header">
     <p class="header-eyebrow">Ingeniería en Sistemas Computacionales</p>
     <h1 class="header-title">Directorio <em>del Equipo</em></h1>
     <p class="header-subtitle">Conoce a cada integrante y accede a su portafolio individual.</p>
   </header>
-
   <main class="site-main">
     <div class="container">
       <div class="row g-4 justify-content-center row-cols-1 row-cols-md-2 row-cols-lg-3" id="integrantesContainer">
-        <div class="text-center p-5">
-          <div class="spinner-border text-primary" role="status"></div>
+        <div class="col-12 text-center p-5">
+          <div class="spinner-border text-primary"></div>
           <p class="mt-3">Cargando directorio...</p>
         </div>
       </div>
     </div>
   </main>
-
-  <!-- Modal de Proyectos con diseño moderno -->
-  <div class="modal fade" id="modalProyectos" tabindex="-1" data-bs-backdrop="static">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-      <div class="modal-content modal-content-modern">
-        <div class="modal-header modal-header-modern border-0">
-          <h5 class="modal-title">
-            <i class="bi bi-stars me-2"></i> 
-            Portafolio de <span id="nombreIntegrante" class="fw-bold"></span>
-          </h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body modal-body-modern" id="listaProyectos">
-          <div class="text-center p-5">
-            <div class="spinner-border text-primary" role="status"></div>
-            <p class="mt-3">Cargando proyectos...</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <footer class="site-footer">
     <p>&copy; 2025 &mdash; Directorio del Equipo. Todos los derechos reservados.</p>
-    <p><a href="admin/login.html" class="text-decoration-none"><i class="bi bi-shield-lock"></i> Área de administración</a></p>
+    <p class="mt-1"><a href="admin/login.html"><i class="bi bi-shield-lock"></i> Área de administración</a></p>
   </footer>
-
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
   <script>
-    console.log('✅ JavaScript cargado');
-    
-    const fotosPorId = { 1: 'foto11.jpg', 2: 'foto22.jpg', 3: 'foto3.jpg' };
-    
-    function escapeHtml(str) {
-        if (!str) return '';
-        return str.replace(/[&<>]/g, function(m) {
-            if (m === '&') return '&amp;';
-            if (m === '<') return '&lt;';
-            if (m === '>') return '&gt;';
-            return m;
-        });
-    }
-    
-    window.verProyectos = function(id, nombre) {
-        console.log('Ver proyectos:', id, nombre);
-        
-        const modalElement = document.getElementById('modalProyectos');
-        if (!modalElement) return;
-        
-        document.getElementById('nombreIntegrante').textContent = nombre;
-        const modal = new bootstrap.Modal(modalElement);
-        modal.show();
-        
-        const listaProyectos = document.getElementById('listaProyectos');
-        listaProyectos.innerHTML = `
-            <div class="text-center p-5">
-                <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;"></div>
-                <p class="mt-3">Cargando proyectos...</p>
-            </div>
-        `;
-        
-        fetch(`api/proyectos_publicos.php?integrante_id=${id}`)
-            .then(response => response.json())
-            .then(proyectos => {
-                console.log('Proyectos:', proyectos);
-                
-                if (!proyectos || proyectos.length === 0) {
-                    listaProyectos.innerHTML = `
-                        <div class="text-center p-5">
-                            <i class="bi bi-inbox fs-1 text-muted"></i>
-                            <h5 class="mt-3 text-muted">No hay proyectos aún</h5>
-                            <p class="text-muted">Este integrante aún no ha agregado proyectos.</p>
-                        </div>
-                    `;
-                    return;
-                }
-                
-                let html = '<div class="row g-3">';
-                for (const p of proyectos) {
-                    // Generar colores aleatorios pero bonitos para los íconos
-                    const colores = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#43e97b', '#fa709a'];
-                    const colorAleatorio = colores[Math.floor(Math.random() * colores.length)];
-                    
-                    html += `
-                        <div class="col-12">
-                            <div class="proyecto-card-modern">
-                                <div class="d-flex align-items-start gap-3">
-                                    <div class="proyecto-icono" style="background: ${colorAleatorio};">
-                                        <i class="bi bi-code-slash"></i>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <h3 class="proyecto-titulo-modern">${escapeHtml(p.titulo)}</h3>
-                                        <p class="proyecto-descripcion-modern">${escapeHtml(p.descripcion || 'Sin descripción')}</p>
-                                        ${p.tecnologias ? `<div><span class="badge-tecnologia"><i class="bi bi-tag"></i> ${escapeHtml(p.tecnologias)}</span></div>` : ''}
-                                        <div class="fecha-proyecto">
-                                            <i class="bi bi-calendar3"></i>
-                                            <span>${new Date(p.created_at).toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
-                                        </div>
-                                        ${p.url_proyecto ? `
-                                            <div class="mt-3">
-                                                <a href="${p.url_proyecto}" target="_blank" class="btn btn-proyecto">
-                                                    <i class="bi bi-eye-fill me-2"></i> Ver proyecto
-                                                </a>
-                                            </div>
-                                        ` : ''}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                }
-                html += '</div>';
-                listaProyectos.innerHTML = html;
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                listaProyectos.innerHTML = `
-                    <div class="alert alert-danger text-center m-3">
-                        <i class="bi bi-exclamation-triangle fs-1"></i>
-                        <h5 class="mt-2">Error al cargar proyectos</h5>
-                        <p>${error.message}</p>
-                    </div>
-                `;
-            });
-    };
-    
-    // Cargar integrantes
-    fetch('api/integrantes.php')
-        .then(response => response.json())
-        .then(integrantes => {
-            const container = document.getElementById('integrantesContainer');
-            if (!integrantes || integrantes.length === 0) {
-                container.innerHTML = '<div class="alert alert-warning">No hay integrantes</div>';
-                return;
-            }
-            
-            let html = '';
-            for (const integ of integrantes) {
-                const foto = fotosPorId[integ.id] || 'default.jpg';
-                html += `
-                    <div class="col">
-                        <div class="card team-card h-100">
-                            <div class="card-img-wrap">
-                                <img src="img/${foto}" class="card-img-top" onerror="this.src='img/default.jpg'">
-                                <span class="role-badge">Ingeniería en Sistemas</span>
-                            </div>
-                            <div class="card-body">
-                                <p class="card-career">Ingeniería en Sistemas Computacionales</p>
-                                <h5 class="card-name">${escapeHtml(integ.nombre_completo)}</h5>
-                            </div>
-                            <div class="card-footer bg-transparent border-0 pb-4 px-4">
-                                <button class="btn-portfolio" onclick="verProyectos(${integ.id}, '${escapeHtml(integ.nombre_completo)}')">
-                                    Ver portafolio <i class="bi bi-arrow-right ms-1"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-            container.innerHTML = html;
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            document.getElementById('integrantesContainer').innerHTML = `
-                <div class="col-12">
-                    <div class="alert alert-danger">Error al cargar integrantes: ${error.message}</div>
-                </div>
-            `;
-        });
+    const fotosPorId={1:'foto11.jpg',2:'foto22.jpg',3:'foto3.jpg'};
+    function esc(s){if(!s)return'';return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+    fetch('api/integrantes.php').then(r=>r.json()).then(integrantes=>{
+      const c=document.getElementById('integrantesContainer');
+      if(!integrantes||!integrantes.length){c.innerHTML='<div class="col-12"><div class="alert alert-warning">No hay integrantes.</div></div>';return;}
+      c.innerHTML=integrantes.map((integ,i)=>{
+        const foto=fotosPorId[integ.id]||'default.jpg';
+        const url=`portafolio.html?id=${integ.id}&nombre=${encodeURIComponent(integ.nombre_completo)}`;
+        return `<div class="col"><div class="team-card h-100" style="animation-delay:${0.15+i*.15}s">
+          <div class="card-img-wrap"><img src="img/${foto}" alt="${esc(integ.nombre_completo)}" onerror="this.src='img/default.jpg'"><span class="role-badge">Ingeniería en Sistemas</span></div>
+          <div class="card-body-inner"><p class="card-career">Ingeniería en Sistemas Computacionales</p><h5 class="card-name">${esc(integ.nombre_completo)}</h5></div>
+          <div class="p-3 pt-2"><a class="btn-portfolio" href="${url}">Ver portafolio &nbsp;<i class="bi bi-arrow-right" style="font-size:12px"></i></a></div>
+        </div></div>`;
+      }).join('');
+    }).catch(e=>{document.getElementById('integrantesContainer').innerHTML=`<div class="col-12"><div class="alert alert-danger">Error: ${e.message}</div></div>`;});
   </script>
 </body>
 </html>

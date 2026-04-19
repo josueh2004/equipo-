@@ -9,14 +9,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $integrante = $stmt->fetch();
     
     if ($integrante && password_verify($data['password'], $integrante['password_hash'])) {
-        $_SESSION['integrante_id'] = $integrante['id'];
+        $_SESSION['integrante_id']     = $integrante['id'];
         $_SESSION['integrante_nombre'] = $integrante['nombre_completo'];
+        $_SESSION['integrante_email']  = $integrante['email'];
         
         echo json_encode([
             'success' => true,
             'integrante' => [
-                'id' => $integrante['id'],
-                'nombre' => $integrante['nombre_completo']
+                'id'     => $integrante['id'],
+                'nombre' => $integrante['nombre_completo'],
+                'email'  => $integrante['email']
             ]
         ]);
     } else {
