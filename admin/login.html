@@ -8,37 +8,179 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{--ink:#1c1c2e;--acento:#1a56db;--borde:#ddd8cf}
-    body{font-family:'Outfit',sans-serif;min-height:100vh;background:#12121f;display:flex;align-items:center;justify-content:center;padding:1.5rem;position:relative;overflow:hidden}
-    body::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 15% 50%,rgba(26,86,219,.18) 0%,transparent 55%),radial-gradient(ellipse 45% 50% at 85% 50%,rgba(107,63,160,.14) 0%,transparent 55%);pointer-events:none}
-    .card{width:100%;max-width:420px;background:white;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.4);animation:fadeUp .5s ease forwards}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-    .card-head{background:#12121f;padding:2.5rem 2rem 2rem;text-align:center;border-bottom:1px solid rgba(255,255,255,.07)}
-    .head-icon{width:54px;height:54px;border-radius:15px;background:linear-gradient(135deg,var(--acento),#6b3fa0);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:22px;color:white}
-    .head-title{font-family:'Playfair Display',serif;font-size:22px;color:white;margin-bottom:5px}
-    .head-sub{font-size:13px;color:rgba(255,255,255,.35)}
-    .card-body{padding:2rem}
+    :root{--ink:#1c1c2e;--ink-mid:#4a4a6a;--ink-soft:#9090aa;--acento:#1a56db;--borde:#ddd8cf;--fondo:#f4f1ec}
+
+    body{
+      font-family:'Outfit',sans-serif;
+      min-height:100vh;
+      background:var(--fondo);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:1.5rem;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* Decoración de fondo suave */
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(ellipse 50% 50% at 10% 20%, rgba(26,86,219,.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 90% 80%, rgba(107,63,160,.06) 0%, transparent 60%);
+      pointer-events:none;
+    }
+
+    /* Círculos decorativos */
+    body::after{
+      content:'';
+      position:fixed;
+      width:500px;height:500px;
+      border-radius:50%;
+      border:1px solid rgba(26,86,219,.08);
+      top:-120px;right:-120px;
+      pointer-events:none;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:420px;
+      position:relative;
+      z-index:1;
+      animation:fadeUp .45s ease forwards;
+    }
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    /* Encabezado fuera de la tarjeta */
+    .login-head{text-align:center;margin-bottom:1.75rem}
+    .head-icon{
+      width:52px;height:52px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--acento),#6b3fa0);
+      display:flex;align-items:center;justify-content:center;
+      margin:0 auto 1rem;
+      font-size:22px;color:white;
+      box-shadow:0 8px 24px rgba(26,86,219,.25);
+    }
+    .head-title{
+      font-family:'Playfair Display',serif;
+      font-size:1.7rem;
+      color:var(--ink);
+      margin-bottom:4px;
+    }
+    .head-sub{
+      font-size:.85rem;
+      color:var(--ink-soft);
+      font-weight:300;
+    }
+
+    /* Tarjeta blanca */
+    .card{
+      background:#fff;
+      border:1px solid var(--borde);
+      border-radius:20px;
+      padding:2rem;
+      box-shadow:0 4px 30px rgba(0,0,0,.06);
+    }
+
     .field-wrap{margin-bottom:1.1rem}
-    .field-label{display:block;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#4a4a6a;margin-bottom:6px}
-    .field-input{width:100%;border:1px solid var(--borde);border-radius:11px;padding:11px 14px;font-size:14px;font-family:'Outfit',sans-serif;color:var(--ink);background:#fafaf8;outline:none;transition:border-color .2s,box-shadow .2s}
-    .field-input:focus{border-color:var(--acento);box-shadow:0 0 0 3px rgba(26,86,219,.1);background:white}
-    .btn-login{width:100%;padding:12px;border:none;border-radius:11px;background:var(--acento);color:white;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s,transform .1s;display:flex;align-items:center;justify-content:center;gap:8px}
-    .btn-login:hover{opacity:.9}
+    .field-label{
+      display:block;
+      font-size:.7rem;font-weight:600;
+      letter-spacing:.08em;text-transform:uppercase;
+      color:var(--ink-mid);
+      margin-bottom:6px;
+    }
+    .field-input{
+      width:100%;
+      border:1.5px solid var(--borde);
+      border-radius:10px;
+      padding:11px 14px;
+      font-size:.9rem;
+      font-family:'Outfit',sans-serif;
+      color:var(--ink);
+      background:#fafaf8;
+      outline:none;
+      transition:border-color .2s,box-shadow .2s,background .2s;
+    }
+    .field-input:focus{
+      border-color:var(--acento);
+      box-shadow:0 0 0 3px rgba(26,86,219,.1);
+      background:#fff;
+    }
+
+    .btn-login{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      background:var(--acento);
+      color:white;
+      font-family:'Outfit',sans-serif;
+      font-size:.9rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:opacity .2s,transform .1s,box-shadow .2s;
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      box-shadow:0 4px 14px rgba(26,86,219,.3);
+      margin-top:1.25rem;
+    }
+    .btn-login:hover{opacity:.92;box-shadow:0 6px 20px rgba(26,86,219,.35)}
     .btn-login:active{transform:scale(.98)}
-    .btn-login:disabled{opacity:.6;cursor:not-allowed}
-    .error-box{background:#fde8ee;border:1px solid #f5b8cc;border-radius:10px;padding:10px 14px;font-size:13px;color:#a0234a;margin-top:1rem;display:none}
-    .back-link{display:block;text-align:center;margin-top:1.25rem;font-size:12px;color:#9090aa;text-decoration:none;transition:color .2s}
+    .btn-login:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+
+    .error-box{
+      background:#fef2f2;
+      border:1px solid #fecaca;
+      border-radius:9px;
+      padding:10px 14px;
+      font-size:.82rem;
+      color:#b91c1c;
+      margin-top:.9rem;
+      display:none;
+      align-items:center;
+      gap:8px;
+    }
+
+    .divider{
+      text-align:center;
+      margin:1.4rem 0 1rem;
+      position:relative;
+    }
+    .divider::before{
+      content:'';
+      position:absolute;
+      top:50%;left:0;right:0;
+      height:1px;background:var(--borde);
+    }
+    .divider span{
+      position:relative;
+      background:#fff;
+      padding:0 .75rem;
+      font-size:.75rem;
+      color:var(--ink-soft);
+    }
+
+    .back-link{
+      display:flex;align-items:center;justify-content:center;gap:6px;
+      font-size:.8rem;color:var(--ink-soft);text-decoration:none;
+      transition:color .2s;
+      padding:.5rem 0;
+    }
     .back-link:hover{color:var(--acento)}
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="card-head">
-      <div class="head-icon"><i class="bi bi-shield-lock"></i></div>
+  <div class="wrap">
+    <div class="login-head">
+      <div class="head-icon"><i class="bi bi-shield-lock-fill"></i></div>
       <h1 class="head-title">Panel de Control</h1>
       <p class="head-sub">Acceso exclusivo para integrantes</p>
     </div>
-    <div class="card-body">
+
+    <div class="card">
       <div class="field-wrap">
         <label class="field-label" for="email">Correo electrónico</label>
         <input type="email" id="email" class="field-input" placeholder="tu@correo.com" autocomplete="email">
@@ -47,30 +189,60 @@
         <label class="field-label" for="password">Contraseña</label>
         <input type="password" id="password" class="field-input" placeholder="••••••••" autocomplete="current-password">
       </div>
-      <button class="btn-login" id="btnLogin"><i class="bi bi-box-arrow-in-right"></i> Iniciar sesión</button>
-      <div class="error-box" id="errorMsg"></div>
-      <a href="../index.html" class="back-link"><i class="bi bi-arrow-left" style="font-size:11px"></i> Volver al directorio</a>
+      <button class="btn-login" id="btnLogin">
+        <i class="bi bi-box-arrow-in-right"></i> Iniciar sesión
+      </button>
+      <div class="error-box" id="errorMsg">
+        <i class="bi bi-exclamation-circle-fill"></i>
+        <span id="errorText"></span>
+      </div>
     </div>
+
+    <div class="divider"><span>o</span></div>
+    <a href="../index.html" class="back-link">
+      <i class="bi bi-arrow-left" style="font-size:12px"></i> Volver al directorio
+    </a>
   </div>
+
   <script>
     const btn=document.getElementById('btnLogin');
-    const error=document.getElementById('errorMsg');
+    const errorBox=document.getElementById('errorMsg');
+    const errorText=document.getElementById('errorText');
+
     async function login(){
       const email=document.getElementById('email').value.trim();
       const password=document.getElementById('password').value;
       if(!email||!password){mostrarError('Completa todos los campos.');return;}
-      btn.disabled=true;btn.innerHTML='<i class="bi bi-arrow-repeat"></i> Verificando...';error.style.display='none';
+      btn.disabled=true;
+      btn.innerHTML='<i class="bi bi-arrow-repeat" style="animation:spin .6s linear infinite"></i> Verificando...';
+      errorBox.style.display='none';
       try{
         const res=await fetch('../api/login.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
         const data=await res.json();
-        if(data.success){localStorage.setItem('integrante',JSON.stringify(data.integrante));window.location.href='dashboard.html';}
-        else{mostrarError(data.error||'Credenciales incorrectas.');}
-      }catch{mostrarError('Error de conexión. Inténtalo de nuevo.');}
-      finally{btn.disabled=false;btn.innerHTML='<i class="bi bi-box-arrow-in-right"></i> Iniciar sesión';}
+        if(data.success){
+          localStorage.setItem('integrante',JSON.stringify(data.integrante));
+          window.location.href='dashboard.html';
+        }else{
+          mostrarError(data.error||'Credenciales incorrectas.');
+        }
+      }catch{
+        mostrarError('Error de conexión. Inténtalo de nuevo.');
+      }finally{
+        btn.disabled=false;
+        btn.innerHTML='<i class="bi bi-box-arrow-in-right"></i> Iniciar sesión';
+      }
     }
-    function mostrarError(msg){error.textContent=msg;error.style.display='block';}
+
+    function mostrarError(msg){
+      errorText.textContent=msg;
+      errorBox.style.display='flex';
+    }
+
     btn.addEventListener('click',login);
     document.addEventListener('keydown',e=>{if(e.key==='Enter')login();});
   </script>
+  <style>
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
 </body>
 </html>

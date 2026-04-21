@@ -18,27 +18,62 @@
     .header-title em{font-style:italic;color:var(--dorado)}
     .header-subtitle{position:relative;margin-top:.9rem;color:rgba(255,255,255,.5);font-size:.95rem;font-weight:300;max-width:480px;margin-inline:auto;opacity:0;animation:entradaArriba .5s .4s ease forwards}
     .site-main{padding:3.5rem 0 5rem}
-    .team-card{background-color:var(--card-bg);border:1px solid var(--borde);border-radius:var(--radio-card);box-shadow:0 4px 20px rgba(0,0,0,.07);overflow:hidden;opacity:0;animation:entradaArriba .5s ease forwards;transition:transform .3s,box-shadow .3s,border-color .3s}
+
+    /* ── Tarjeta ── */
+    .team-card{
+      background-color:var(--card-bg);
+      border:1px solid var(--borde);
+      border-radius:var(--radio-card);
+      box-shadow:0 4px 20px rgba(0,0,0,.07);
+      overflow:hidden;
+      opacity:0;
+      animation:entradaArriba .5s ease forwards;
+      transition:transform .3s,box-shadow .3s,border-color .3s;
+      /* clave: flex column para que el botón quede al fondo */
+      display:flex;
+      flex-direction:column;
+      height:100%;
+    }
     .col:nth-child(1) .team-card{animation-delay:.15s}
     .col:nth-child(2) .team-card{animation-delay:.30s}
     .col:nth-child(3) .team-card{animation-delay:.45s}
     .team-card:hover{transform:translateY(-7px);box-shadow:0 16px 40px rgba(26,86,219,.15);border-color:var(--acento)}
-    .card-img-wrap{position:relative;height:240px;overflow:hidden;background-color:#e8edf8}
+
+    .card-img-wrap{position:relative;height:240px;overflow:hidden;background-color:#e8edf8;flex-shrink:0}
     .card-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .4s}
     .team-card:hover .card-img-wrap img{transform:scale(1.05)}
     .role-badge{position:absolute;bottom:12px;left:12px;background-color:var(--ink);color:#fff;font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .85rem;border-radius:var(--radio-badge)}
-    .card-body-inner{padding:1.4rem 1.4rem .5rem;display:flex;flex-direction:column;gap:.35rem}
+
+    .card-body-inner{
+      padding:1.4rem 1.4rem .75rem;
+      display:flex;
+      flex-direction:column;
+      gap:.35rem;
+      /* ocupa el espacio disponible para empujar el botón al fondo */
+      flex:1;
+    }
     .card-career{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acento);margin:0}
-    .card-name{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--ink);line-height:1.2;margin:0}
-    .btn-portfolio{display:flex;align-items:center;justify-content:center;width:100%;padding:.6rem 1rem;border:1.5px solid var(--acento);border-radius:8px;background-color:transparent;color:var(--acento);font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.04em;text-decoration:none;transition:background-color .2s,color .2s}
+    .card-name{
+      font-family:'Playfair Display',serif;
+      font-size:1.15rem;
+      color:var(--ink);
+      line-height:1.25;
+      margin:0;
+      /* reserva altura mínima para 2 líneas → los botones quedan al mismo nivel */
+      min-height:2.6em;
+    }
+
+    .card-footer-area{padding:.75rem 1.2rem 1.25rem;flex-shrink:0}
+    .btn-portfolio{display:flex;align-items:center;justify-content:center;width:100%;padding:.65rem 1rem;border:1.5px solid var(--acento);border-radius:8px;background-color:transparent;color:var(--acento);font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.04em;text-decoration:none;transition:background-color .2s,color .2s}
     .team-card:hover .btn-portfolio{background-color:var(--acento);color:#fff}
+
     .site-footer{text-align:center;padding:2rem 1rem;font-size:.78rem;color:var(--ink-suave);border-top:1px solid var(--borde)}
     .site-footer a{color:var(--ink-suave);text-decoration:none}
     .site-footer a:hover{color:var(--acento)}
     @keyframes entradaArriba{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
     @media(max-width:480px){.card-img-wrap{height:200px}}
     @media(min-width:768px){.card-img-wrap{height:250px}}
-    @media(min-width:992px){.card-img-wrap{height:260px}.card-name{font-size:1.3rem}}
+    @media(min-width:992px){.card-img-wrap{height:260px}}
   </style>
 </head>
 <body>
@@ -71,10 +106,18 @@
       c.innerHTML=integrantes.map((integ,i)=>{
         const foto=fotosPorId[integ.id]||'default.jpg';
         const url=`portafolio.html?id=${integ.id}&nombre=${encodeURIComponent(integ.nombre_completo)}`;
-        return `<div class="col"><div class="team-card h-100" style="animation-delay:${0.15+i*.15}s">
-          <div class="card-img-wrap"><img src="img/${foto}" alt="${esc(integ.nombre_completo)}" onerror="this.src='img/default.jpg'"><span class="role-badge">Ingeniería en Sistemas</span></div>
-          <div class="card-body-inner"><p class="card-career">Ingeniería en Sistemas Computacionales</p><h5 class="card-name">${esc(integ.nombre_completo)}</h5></div>
-          <div class="p-3 pt-2"><a class="btn-portfolio" href="${url}">Ver portafolio &nbsp;<i class="bi bi-arrow-right" style="font-size:12px"></i></a></div>
+        return `<div class="col"><div class="team-card" style="animation-delay:${0.15+i*.15}s">
+          <div class="card-img-wrap">
+            <img src="img/${foto}" alt="${esc(integ.nombre_completo)}" onerror="this.src='img/default.jpg'">
+            <span class="role-badge">Ing. en Sistemas</span>
+          </div>
+          <div class="card-body-inner">
+            <p class="card-career">Ingeniería en Sistemas Computacionales</p>
+            <h5 class="card-name">${esc(integ.nombre_completo)}</h5>
+          </div>
+          <div class="card-footer-area">
+            <a class="btn-portfolio" href="${url}">Ver portafolio &nbsp;<i class="bi bi-arrow-right" style="font-size:12px"></i></a>
+          </div>
         </div></div>`;
       }).join('');
     }).catch(e=>{document.getElementById('integrantesContainer').innerHTML=`<div class="col-12"><div class="alert alert-danger">Error: ${e.message}</div></div>`;});
